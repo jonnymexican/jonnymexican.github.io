@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects — Jonathan Voigt</title>
+<meta name="description" content="Selected projects by Jonathan Voigt, senior network and infrastructure engineer in Niagara Falls, Ontario: F5 load balancing, computer vision, Rust tooling, and self-hosted systems.">
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#222}
+h1{font-size:1.6rem}
+h2{font-size:1.15rem;margin-top:2rem}
+a{color:#0b5fff}
+nav{margin-top:2rem;font-size:.9rem;color:#666}
+.skills{font-size:.9rem;color:#555}
+</style>
+</head>
+<body>
+<h1>Projects — Jonathan Voigt</h1>
+<p>I'm a senior hands-on network and infrastructure engineer based in Niagara Falls, Ontario, with 20+ years in the field. My specialty is F5 load balancing: at TELUS I worked across a fleet of roughly 300 physical and virtual BIG-IP instances spanning enterprise, OSS, and engineering networks. Earlier work included data-centre builds in Quebec and Kamloops. Since 2023 I've been doing independent R&amp;D — building small, working systems end to end, from network plumbing to the software on top of it. My programming roots are in C, including socket programming.</p>
+<p>The projects below are selected proof of work from that R&amp;D. They run on my own hardware on my home network; this page is a description of the work, not a public service.</p>
+
+<h2>F5 home lab</h2>
+<p>A physical F5 BIG-IP LTM appliance running as the front door for my home services. It terminates TLS (SSL offload with a local certificate authority), routes requests to back-end services by path using content-switching iRules, redirects plain HTTP to HTTPS, and serves a maintenance page when a back end is down. Each service sits in its own pool with HTTP health monitors, and less-trusted devices are isolated on a separate VLAN behind the F5, with SNAT and forwarding rules controlling exactly what can talk to what. A small command-line tool I wrote wraps the management API for checking virtual servers and pools and enabling or disabling members.</p>
+<p class="skills"><strong>Skills:</strong> F5 BIG-IP LTM, iRules, SSL/TLS offload and PKI, VLAN design and network segmentation, health monitoring, load-balancing design, API automation.</p>
+
+<h2>cam-detect — live camera person and dog detection</h2>
+<p>A real-time detection service that pulls live RTSP streams from home cameras and runs a YOLOv8 object-detection model on each frame, labelling people and a dog with bounding boxes and confidence scores. It serves a lightweight web view with per-camera status, sighting counts, and last-seen times, and exposes a status API that other home systems use — for example, to record clips only while someone is actually in view instead of recording motion around the clock.</p>
+<p class="skills"><strong>Skills:</strong> Python, YOLOv8 / computer vision, RTSP streaming, real-time systems, HTTP APIs, event-driven automation.</p>
+
+<h2>One-screen home dashboard</h2>
+<p>A self-hosted dashboard that puts the day on a single screen: clock, local weather, priority email merged from two mailboxes, upcoming calendar events, and headlines from the news and tech sources I follow. A small standard-library-only Rust server serves the page; a refresh job rebuilds its data from mail, calendar, weather, and RSS feeds on a timer. It is designed to be readable at a glance on a small fixed-resolution display, and it runs entirely on my own machines.</p>
+<p class="skills"><strong>Skills:</strong> Rust, REST APIs and OAuth, RSS/feed processing, data aggregation, self-hosting, designing for constrained displays.</p>
+
+<h2>Misfit Manor BBS</h2>
+<p>A bulletin board system written in Rust, in the spirit of the dial-up era: message areas, a file area, and FidoNet-style store-and-forward mail between nodes — a nod to my time running a FidoNet hub, routing mail for other nodes. Building it meant re-deriving a lot of old protocols and conventions with modern tooling: session handling over raw TCP sockets, message formats, and node-to-node exchange.</p>
+<p class="skills"><strong>Skills:</strong> Rust, TCP socket programming, protocol design, store-and-forward messaging, systems programming.</p>
+
+<h2>Job tracker (CLI + web)</h2>
+<p>A job-search tracker with two faces over one SQLite database: a Rust command-line tool for adding applications, listing what's due for follow-up, and updating statuses, plus a small web view of the same data. It keeps every application, deadline, and next step in one place instead of scattered across inboxes and job boards.</p>
+<p class="skills"><strong>Skills:</strong> Rust, SQLite and schema design, CLI design, small web services.</p>
+
+<h2>Lead scorer</h2>
+<p>A tool that scores incoming job leads against my fit criteria — role type, networking/infrastructure focus, remote or local, and the technologies named in the posting — so the good matches surface first and the poor fits can be dismissed in seconds. It turns a noisy stream of job-board alerts into a short, ranked list worth reading.</p>
+<p class="skills"><strong>Skills:</strong> data processing and ranking, rules-based scoring, workflow automation.</p>
+
+<h2>Interview drill</h2>
+<p>A practice tool for technical interviews: it poses questions drawn from my areas of depth — load balancing, networking, infrastructure — and drills them in short sessions, so hard-won operational knowledge stays sharp and ready to explain under pressure.</p>
+<p class="skills"><strong>Skills:</strong> building focused practice tooling, structuring domain knowledge, rapid prototyping.</p>
+
+<h2>Background in brief</h2>
+<ul>
+<li>20+ years in network and infrastructure engineering; F5 BIG-IP specialist</li>
+<li>TELUS: roughly 300 physical and virtual BIG-IP instances across enterprise, OSS, and engineering networks</li>
+<li>Data-centre builds in Quebec and Kamloops</li>
+<li>Independent R&amp;D since 2023: self-hosted systems, Rust and Python tooling, computer vision, home-lab networking</li>
+<li>Programming roots in C and socket programming; formerly a FidoNet hub operator</li>
+<li>Based in Niagara Falls, Ontario; interested in remote roles and local Niagara opportunities in networking and infrastructure</li>
+</ul>
+<p>Contact: jonnymexicn@gmail.com</p>
+<nav><a href="index.html">Home</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></nav>
+</body>
+</html>
