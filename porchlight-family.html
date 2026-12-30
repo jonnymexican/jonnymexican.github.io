@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Porchlight — a human answers</title>
+<meta name="theme-color" content="#1b2a3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='42' r='26' fill='%23ffb347'/%3E%3Crect x='42' y='66' width='16' height='22' rx='3' fill='%23ffb347'/%3E%3C/svg%3E">
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Georgia, 'Times New Roman', serif;
+         background:#1b2a3a; color:#f5efe2; padding:20px; }
+  header { text-align:center; margin:10px 0 24px; }
+  header .lamp { font-size:3rem; line-height:1; }
+  h1 { font-size:2.6rem; margin:6px 0 2px; letter-spacing:.5px; }
+  .tag { font-size:1.35rem; color:#ffb347; font-style:italic; }
+  main { max-width:760px; margin:0 auto; display:grid; gap:18px; }
+  .card { background:#24374d; border:2px solid #38506e; border-radius:18px;
+          padding:22px 26px; }
+  .card h2 { margin:0 0 10px; font-size:1.5rem; color:#ffb347;
+             letter-spacing:1px; text-transform:uppercase; }
+  .card p { font-size:1.45rem; line-height:1.5; margin:8px 0; }
+  .big { font-size:1.9rem; font-weight:bold; }
+  .card a { color:#ffd98a; }
+  .card ul { font-size:1.35rem; line-height:1.6; margin:8px 0; padding-left:1.2em; }
+  footer { text-align:center; max-width:760px; margin:26px auto 10px;
+           font-size:1.2rem; color:#c9d4e2; line-height:1.5; }
+</style>
+</head>
+<body>
+<header>
+  <div class="lamp">🏮</div>
+  <h1>Porchlight</h1>
+  <div class="tag">a human answers</div>
+</header>
+<main>
+  <section class="card">
+    <h2>Today</h2>
+    <p class="big" id="today">Today</p>
+    <p id="weather">Checking the weather…</p>
+  </section>
+
+  <section class="card">
+    <h2>Benefits check</h2>
+    <p>Real benefits come from the real government — not TikTok, not a stranger's video.</p>
+    <div id="benefits"></div>
+    <p>
+      <a href="https://www.canada.ca/en/revenue-agency/services/child-family-benefits.html">Canada Revenue Agency — benefits</a><br>
+      <a href="https://www.canada.ca/en/services/benefits/publicpensions.html">Service Canada — CPP, OAS, GIS</a><br>
+      <a href="https://www.ontario.ca/page/seniors">Ontario — seniors</a>
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>Scam shield</h2>
+    <p>If someone calls asking for gift cards, banking, or your SIN — hang up. It's a scam.</p>
+    <p>The government never asks for payment by gift card or e-transfer. Ever.</p>
+    <p>Not sure? Call family first. That's what we're here for.</p>
+  </section>
+
+  <section class="card">
+    <h2>A human answers</h2>
+    <p><span class="big">211</span> — free, 24/7, a real person in Ontario who can connect you to help near you.</p>
+    <p>Niagara seniors: <a href="tel:+19059842621">905-984-2621</a> or <a href="tel:+18772123922">1-877-212-3922</a></p>
+    <p>Ontario Seniors' INFOline: <a href="tel:+18889101999">1-888-910-1999</a></p>
+  </section>
+
+  <section class="card">
+    <h2>Family board</h2>
+    <p>Coming soon — family messages will live here.</p>
+  </section>
+</main>
+<footer>
+  Porchlight will never ask for banking, your SIN, or passwords. Ever.<br>
+  No login. No menus. Nothing to figure out.
+</footer>
+<script>
+(function () {
+  var now = new Date();
+  document.getElementById('today').textContent =
+    now.toLocaleDateString('en-CA', { weekday:'long', month:'long', day:'numeric' });
+
+  // Weather — Niagara Falls, Open-Meteo (same source as the home dashboard)
+  var WMO = {0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Cloudy',45:'Foggy',48:'Foggy',
+    51:'Light drizzle',53:'Drizzle',55:'Drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',
+    71:'Light snow',73:'Snow',75:'Heavy snow',77:'Snow grains',80:'Rain showers',
+    81:'Rain showers',82:'Heavy showers',85:'Snow showers',86:'Snow showers',
+    95:'Thunderstorm',96:'Thunderstorm',99:'Thunderstorm'};
+  fetch('https://api.open-meteo.com/v1/forecast?latitude=43.0962&longitude=-79.0377' +
+        '&current=temperature_2m,apparent_temperature,weather_code' +
+        '&daily=temperature_2m_max,sunset&timezone=America%2FToronto&forecast_days=1')
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var c = d.current;
+      var sunset = new Date(d.daily.sunset[0]).toLocaleTimeString('en-CA',
+        { hour:'numeric', minute:'2-digit' });
+      document.getElementById('weather').textContent =
+        (WMO[c.weather_code] || 'Weather') + ', ' + Math.round(c.temperature_2m) +
+        '° feeling like ' + Math.round(c.apparent_temperature) + '°, high ' +
+        Math.round(d.daily.temperature_2m_max[0]) + '° today. Sunset ' + sunset + '.';
+    })
+    .catch(function () {
+      document.getElementById('weather').textContent =
+        'Weather is resting right now. Ask family, they will tell you.';
+    });
+
+  // Benefits — real government payment dates only (CRA / Service Canada).
+  // CPP + OAS/GIS share one payment date monthly (Canada.ca 2027 schedule).
+  var CPP = ['2026-12-22','2027-01-27','2027-02-24','2027-03-25','2027-04-28',
+             '2027-05-27','2027-06-28','2027-07-28','2027-08-27','2027-09-27',
+             '2027-10-27','2027-11-26','2027-12-22'];
+  function parse(s) { var p = s.split('-'); return new Date(+p[0], +p[1]-1, +p[2]); }
+  function fmt(d) {
+    return d.toLocaleDateString('en-CA', { weekday:'long', month:'long', day:'numeric' });
+  }
+  function when(d) {
+    var days = Math.round((d - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+    return days === 0 ? 'today' : days === 1 ? 'tomorrow' : 'in ' + days + ' days';
+  }
+  var items = [];
+  // Canada Groceries and Essentials Benefit — quarterly on the 5th (Jan/Apr/Jul/Oct), CRA.
+  [0,3,6,9].forEach(function (m) {
+    [now.getFullYear(), now.getFullYear()+1].forEach(function (y) {
+      items.push({ label:'Groceries benefit (CGEB)', date:new Date(y, m, 5) });
+    });
+  });
+  // Ontario Trillium Benefit — monthly on the 10th, shifted to last working day before on weekends.
+  for (var i = 0; i < 14; i++) {
+    var d = new Date(now.getFullYear(), now.getMonth()+i, 10);
+    while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate()-1);
+    items.push({ label:'Ontario Trillium Benefit', date:d });
+  }
+  CPP.forEach(function (s) {
+    items.push({ label:'CPP / OAS / GIS', date:parse(s) });
+  });
+  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  items = items.filter(function (x) { return x.date >= today; })
+               .sort(function (a, b) { return a.date - b.date; })
+               .slice(0, 4);
+  document.getElementById('benefits').innerHTML = items.map(function (x) {
+    return '<p>' + x.label + ':<br><span class="big">' + fmt(x.date) +
+           '</span> (' + when(x.date) + ')</p>';
+  }).join('');
+})();
+</script>
+</body>
+</html>
